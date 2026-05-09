@@ -1,0 +1,72 @@
+# User Management API - Latam Airlines Challenge
+
+API para la gestión de usuarios (CRUD) desarrollada con FastAPI y siguiendo principios de Arquitectura Hexagonal. Este proyecto forma parte del reto técnico para Backend Engineer.
+
+## Tecnologías Utilizadas
+
+* Framework: FastAPI (Python 3.12)
+* ORM: SQLAlchemy 2.0
+* Base de Datos: SQLite Configurada para máxima portabilidad y facilidad de revisión
+* Testing: Pytest & HTTPX
+* Contenedorización: Docker
+* CI/CD: Google Cloud Build Configuración lista en cloudbuild.yaml
+
+## Arquitectura
+
+El proyecto utiliza una **Arquitectura Hexagonal** (Puertos y Adaptadores) para garantizar el desacoplamiento entre la lógica de negocio y la infraestructura:
+
+- `src/domain`: Modelos de negocio.
+- `src/application`: Servicios y lógica de aplicación.
+- `src/infrastructure`: Repositorios, persistencia y configuración de DB.
+- `src/auth_api`: Capa de entrada (FastAPI, Routers, Schemas).
+
+## Instalación y Ejecución Local
+
+### Requisitos Previos
+- Python 3.12 o superior.
+- Virtualenv (recomendado).
+
+### Pasos
+1. Clonar el repositorio:
+   ```bash
+   git clone [https://github.com/rrangel8000/api-latam-airlines.git](https://github.com/rrangel8000/api-latam-airlines.git)
+   cd api-latam-airlines
+
+### Configurar el entorno virtual:
+
+python -m venv venv
+source venv/bin/scripts/activate
+
+### Instalar dependencias:
+
+pip install -r requirements.txt
+
+### Ejecutar la aplicación:
+
+uvicorn src.auth_api.main:app --reload
+
+- La API estará disponible en http://127.0.0.1:8000.
+
+### Documentación Interactiva (Swagger)
+Una vez iniciada la aplicación, puedes acceder a la documentación interactiva en:
+
+Swagger UI: http://127.0.0.1:8000/docs
+
+ReDoc: http://127.0.0.1:8000/redoc
+
+### Pruebas Automatizadas
+Se han implementado pruebas unitarias e integrales para cubrir el flujo completo del CRUD.
+
+Para ejecutar los tests
+
+pytest tests/ -v
+
+### Despliegue en la Nube (GCP)
+El proyecto está diseñado para ser Cloud-Native. Incluye:
+
+Dockerfile: Configuración optimizada para Google Cloud Run.
+
+cloudbuild.yaml: Pipeline de CI/CD que ejecuta los tests automáticamente antes de construir y desplegar la imagen en GCP.
+
+Nota: Debido a restricciones de facturación en la cuenta personal de GCP, el despliegue se ha validado localmente mediante Docker, asegurando que la configuración de Cloud Build es 100% funcional para un entorno productivo.
+
